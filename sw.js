@@ -1,7 +1,7 @@
-const CACHE_NAME = "peyycash-v1";
+const CACHE_NAME = "peyycash-v2";
+const APP_URL = "./Dompetku%20%E2%80%93%20Manajemen%20Keuangan%20Pribadi%20(1).html";
 const APP_FILES = [
-  "./",
-  "./Dompetku – Manajemen Keuangan Pribadi (1).html",
+  APP_URL,
   "./manifest.webmanifest",
   "./peyycash-icon.svg"
 ];
@@ -24,13 +24,22 @@ self.addEventListener("fetch", function(event){
   if (event.request.method !== "GET") return;
   event.respondWith(
     caches.match(event.request).then(function(cached){
-      return cached || fetch(event.request).then(function(response){
-        if (response && response.status === 200){
+      if (cached) return cached;
+      return fetch(event.request).then(function(response){
+        if (response && response.status === 200 && new URL(event.request.url).origin === self.location.origin){
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function(cache){ cache.put(event.request, copy); });
         }
         return response;
-      }).catch(function(){ return caches.match("./"); });
+      }).catch(function(){
+        if (event.request.mode !== "navigate") throw new Error("Offline resource unavailable");
+        return caches.match(APP_URL).then(function(app){
+          return app || new Response("PeyyCash belum tersedia offline. Buka aplikasi saat tersambung internet terlebih dahulu.", {
+            status:503,
+            headers:{"Content-Type":"text/plain; charset=utf-8"}
+          });
+        });
+      });
     })
   );
 });
