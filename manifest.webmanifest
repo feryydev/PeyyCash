@@ -1,0 +1,18 @@
+{
+  "name": "PeyyCash - Manajemen Keuangan Pribadi",
+  "short_name": "PeyyCash",
+  "description": "Aplikasi pencatatan keuangan pribadi yang dapat digunakan secara offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5fb",
+  "theme_color": "#5b5ff0",
+  "icons": [
+    {
+      "src": "./peyycash-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
